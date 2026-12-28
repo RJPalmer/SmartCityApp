@@ -39,10 +39,25 @@ public class AddPlaceCommand implements Command {
 
         System.out.print("Enter place name: ");
         String name = scanner.nextLine();
+        while (!SmartCityApp.isValidPlaceName(name)) {
+            System.out.println("❌ Error: Place name cannot be empty.");
+            System.out.print("Enter place name: ");
+            name = scanner.nextLine();
+        }
         System.out.print("Enter category: ");
         String category = scanner.nextLine();
+        while (!SmartCityApp.isValidCategory(category)) {
+            System.out.println("❌ Error: Category cannot be empty.");
+            System.out.print("Enter category: ");
+            category = scanner.nextLine();
+        }
         System.out.print("Enter location: ");
         String location = scanner.nextLine();
+        while (!SmartCityApp.isValidLocation(location)) {
+            System.out.println("❌ Error: Location cannot be empty.");
+            System.out.print("Enter location: ");
+            location = scanner.nextLine();
+        }
         System.out.print("Enter description: ");
         String description = scanner.nextLine();
 
@@ -58,18 +73,6 @@ public class AddPlaceCommand implements Command {
             return;
         }
 
-        if (!SmartCityApp.isValidPlaceName(name)) {
-            System.out.println("❌ Error: Place name cannot be empty.");
-            return;
-        }
-        if (!SmartCityApp.isValidCategory(category)) {
-            System.out.println("❌ Error: Category cannot be empty.");
-            return;
-        }
-        if (!SmartCityApp.isValidLocation(location)) {
-            System.out.println("❌ Error: Location cannot be empty.");
-            return;
-        }
         if (!Double.isFinite(latitude) || latitude < -90.0 || latitude > 90.0) {
             System.out.println("❌ Error: Latitude must be between -90 and 90.");
             return;

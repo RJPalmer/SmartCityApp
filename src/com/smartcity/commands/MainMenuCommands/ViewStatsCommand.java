@@ -96,7 +96,9 @@ public class ViewStatsCommand implements Command {
                         + "GROUP BY location ORDER BY cnt DESC LIMIT 1";
         try (PreparedStatement statement = connection.prepareStatement(query);
                 ResultSet resultSet = statement.executeQuery()) {
-            return resultSet.next() ? resultSet.getString("location") : "N/A";
+            return resultSet.next()
+                    ? resultSet.getString("location") + " (" + resultSet.getInt("cnt") + ")"
+                    : "N/A";
         }
     }
 

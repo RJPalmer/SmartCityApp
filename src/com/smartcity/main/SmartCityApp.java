@@ -431,9 +431,38 @@ public class SmartCityApp
         System.out.println("║  Location: " + fitCardText(place.getLocation(), 33) + "  ║");
         if (place.getDescription() != null
                 && !place.getDescription().trim().isEmpty()) {
-            System.out.println("║  " + fitCardText(place.getDescription(), 44) + "  ║");
+            printWrappedCardText(place.getDescription(), 44);
         }
         System.out.println("╚══════════════════════════════════════════════╝");
+    }
+
+    private static void printWrappedCardText(String value, int width) {
+        StringBuilder line = new StringBuilder();
+        for (String word : value.trim().split("\\s+")) {
+            while (word.length() > width) {
+                if (line.length() > 0) {
+                    printCardLine(line.toString(), width);
+                    line.setLength(0);
+                }
+                printCardLine(word.substring(0, width), width);
+                word = word.substring(width);
+            }
+            if (line.length() > 0 && line.length() + 1 + word.length() > width) {
+                printCardLine(line.toString(), width);
+                line.setLength(0);
+            }
+            if (line.length() > 0) {
+                line.append(' ');
+            }
+            line.append(word);
+        }
+        if (line.length() > 0) {
+            printCardLine(line.toString(), width);
+        }
+    }
+
+    private static void printCardLine(String value, int width) {
+        System.out.println("║  " + value + " ".repeat(width - value.length()) + "  ║");
     }
 
     private static void printEmptyPlaceOfTheDayCard() {
